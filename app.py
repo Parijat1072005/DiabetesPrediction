@@ -9,23 +9,23 @@ from sklearn.model_selection import train_test_split
 from sklearn.preprocessing import StandardScaler
 
 # ---------------------------------------------------------
-# Page Configuration
+# Page Configuration (Full width, no sidebar)
 # ---------------------------------------------------------
 st.set_page_config(
     page_title="Diabetes Prediction System",
     page_icon="🩺",
     layout="wide",
-    initial_sidebar_state="expanded",
+    initial_sidebar_state="collapsed",
 )
 
 # ---------------------------------------------------------
-# Local Background Image with Real CSS Opacity Control
+# Local Background Image with 0.99 Opacity
 # ---------------------------------------------------------
-def set_bg_from_local(image_file="background.png", image_opacity=0.18):
+def set_bg_from_local(image_file="background.png", image_opacity=0.99):
     """
     Applies a local background image using a CSS ::before pseudo-element.
-    This provides TRUE direct opacity control (0.0 = invisible, 1.0 = fully opaque)
-    without washed-out gradient artifacts, and keeps text 100% sharp and readable.
+    Renders with 0.99 opaqueness as desired while ensuring container cards
+    provide high contrast for sharp, readable text.
     """
     base_dir = os.path.dirname(os.path.abspath(__file__))
     candidates = [
@@ -54,7 +54,7 @@ def set_bg_from_local(image_file="background.png", image_opacity=0.18):
                 background-color: #F8FAFC !important;
             }}
 
-            /* True opacity applied directly to background image pseudo-element */
+            /* True opacity applied directly to background image */
             .stApp::before {{
                 content: "";
                 position: fixed;
@@ -74,47 +74,31 @@ def set_bg_from_local(image_file="background.png", image_opacity=0.18):
 
             /* Keep app containers transparent so background image is visible */
             [data-testid="stAppViewContainer"],
-            [data-testid="stHeader"],
             section.main,
             .block-container {{
                 background: transparent !important;
                 position: relative;
                 z-index: 1;
             }}
+
+            /* Completely hide sidebar and collapse toggle */
+            [data-testid="stSidebar"],
+            [data-testid="stSidebarCollapsedControl"],
+            [data-testid="stSidebarCollapseButton"] {{
+                display: none !important;
+            }}
+
+            /* Header bar transparent */
+            [data-testid="stHeader"] {{
+                background: rgba(0, 0, 0, 0) !important;
+            }}
             </style>
             """,
             unsafe_allow_html=True,
         )
 
-# ---------------------------------------------------------
-# Sidebar
-# ---------------------------------------------------------
-with st.sidebar:
-    st.markdown('<div class="hero-badge">🌿 Clinical System</div>', unsafe_allow_html=True)
-    st.title("About the System")
-    st.markdown(
-        """
-        This diagnostic system uses a **Logistic Regression** model coupled with **StandardScaler** 
-        normalization to estimate diabetes risk based on standard clinical metrics.
-        """
-    )
-    st.divider()
-
-    
-    bg_opacity = 0.99
-
-    st.divider()
-    st.subheader("⚡ Quick Test Profiles")
-    preset = st.radio(
-        "Select a pre-filled profile:",
-        ("Custom Input", "Healthy / Low Risk Sample", "At-Risk / Elevated Sample"),
-        index=0,
-    )
-    st.divider()
-    st.caption("⚠️ **Clinical Notice:** Designed for educational and demonstrational use. Real medical decisions must always be confirmed by a licensed clinician.")
-
-# Apply background with the chosen opacity from slider
-set_bg_from_local("background.png", image_opacity=bg_opacity)
+# Apply background with 0.99 opacity
+set_bg_from_local("background.png", image_opacity=0.99)
 
 # ---------------------------------------------------------
 # Enhanced Typography & Whitish-Greenish-Slaty Stylesheet
@@ -132,7 +116,7 @@ st.markdown(
 
     /* Main Container Padding */
     .block-container {
-        padding-top: 2rem;
+        padding-top: 1.5rem;
         padding-bottom: 3.5rem;
         max-width: 1140px;
     }
@@ -142,7 +126,7 @@ st.markdown(
         display: inline-flex;
         align-items: center;
         gap: 6px;
-        background-color: rgba(236, 253, 245, 0.95);
+        background-color: #ECFDF5;
         color: #065F46;
         border: 1.5px solid #A7F3D0;
         padding: 6px 16px;
@@ -151,17 +135,17 @@ st.markdown(
         font-weight: 800;
         letter-spacing: 0.05em;
         text-transform: uppercase;
-        margin-bottom: 0.85rem;
-        box-shadow: 0 2px 6px rgba(5, 150, 105, 0.1);
+        margin-bottom: 0.6rem;
+        box-shadow: 0 2px 6px rgba(5, 150, 105, 0.12);
     }
 
-    /* Main Title & Subtitle Typography (Bigger & Crisp) */
+    /* Main Title & Subtitle Typography */
     .hero-title {
-        font-size: 2.65rem !important;
+        font-size: 2.75rem !important;
         font-weight: 800 !important;
         color: #0F172A !important;
-        line-height: 1.22 !important;
-        margin-bottom: 0.5rem !important;
+        line-height: 1.2 !important;
+        margin-bottom: 0.4rem !important;
         letter-spacing: -0.03em;
     }
 
@@ -170,11 +154,11 @@ st.markdown(
     }
 
     .hero-subtitle {
-        font-size: 1.15rem !important;
+        font-size: 1.12rem !important;
         color: #334155 !important;
         font-weight: 500 !important;
         line-height: 1.6 !important;
-        margin-bottom: 1.75rem !important;
+        margin-bottom: 0.75rem !important;
     }
 
     /* Section Headers */
@@ -184,19 +168,19 @@ st.markdown(
         color: #0F172A;
         border-left: 5px solid #059669;
         padding-left: 14px;
-        margin-top: 1.25rem;
+        margin-top: 1rem;
         margin-bottom: 1.25rem;
         letter-spacing: -0.02em;
     }
 
-    /* Card Containers with Slaty Borders and Glassmorphism */
-    [data-testid="stForm"], .custom-card {
-        background: rgba(255, 255, 255, 0.86) !important;
+    /* Card Containers with Slaty Borders and High Contrast */
+    [data-testid="stForm"], .custom-card, .header-card {
+        background: rgba(255, 255, 255, 0.94) !important;
         backdrop-filter: blur(12px) !important;
         border: 1.5px solid #CBD5E1 !important;
         border-radius: 14px !important;
         padding: 1.75rem !important;
-        box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.06), 0 4px 6px -2px rgba(15, 23, 42, 0.04) !important;
+        box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 4px 6px -2px rgba(15, 23, 42, 0.05) !important;
         margin-bottom: 1.5rem !important;
     }
 
@@ -233,20 +217,20 @@ st.markdown(
 
     .stNumberInput input:focus {
         border-color: #059669 !important;
-        box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.2) !important;
+        box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.25) !important;
     }
 
     /* Predict Button (Greenish Architecture & High Contrast) */
     div.stButton > button:first-child {
         background: linear-gradient(135deg, #059669 0%, #047857 100%) !important;
         color: #FFFFFF !important;
-        font-size: 1.18rem !important;
+        font-size: 1.2rem !important;
         font-weight: 800 !important;
         letter-spacing: 0.02em !important;
         padding: 0.95rem 2rem !important;
         border-radius: 10px !important;
         border: none !important;
-        box-shadow: 0 4px 14px rgba(5, 150, 105, 0.35) !important;
+        box-shadow: 0 4px 14px rgba(5, 150, 105, 0.4) !important;
         transition: all 0.2s ease-in-out !important;
         width: 100%;
         margin-top: 0.75rem;
@@ -254,25 +238,25 @@ st.markdown(
 
     div.stButton > button:first-child:hover {
         background: linear-gradient(135deg, #047857 0%, #065F46 100%) !important;
-        box-shadow: 0 6px 22px rgba(5, 150, 105, 0.48) !important;
+        box-shadow: 0 6px 22px rgba(5, 150, 105, 0.55) !important;
         transform: translateY(-2px);
     }
 
     /* Result Cards */
     .result-box-diabetic {
-        background: rgba(254, 242, 242, 0.92);
+        background: rgba(254, 242, 242, 0.95);
         border: 2px solid #F87171;
         border-radius: 14px;
         padding: 1.75rem;
-        box-shadow: 0 6px 18px rgba(239, 68, 68, 0.1);
+        box-shadow: 0 6px 18px rgba(239, 68, 68, 0.12);
     }
 
     .result-box-nondiabetic {
-        background: rgba(240, 253, 244, 0.92);
+        background: rgba(240, 253, 244, 0.95);
         border: 2px solid #4ADE80;
         border-radius: 14px;
         padding: 1.75rem;
-        box-shadow: 0 6px 18px rgba(16, 185, 129, 0.1);
+        box-shadow: 0 6px 18px rgba(16, 185, 129, 0.12);
     }
 
     .result-headline-diabetic {
@@ -298,12 +282,12 @@ st.markdown(
 
     /* Metric Summary Boxes */
     .metric-summary-card {
-        background: rgba(255, 255, 255, 0.92);
+        background: rgba(255, 255, 255, 0.95);
         border: 1.5px solid #CBD5E1;
         border-radius: 12px;
         padding: 1.1rem 1.4rem;
         margin-bottom: 0.85rem;
-        box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+        box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
     }
 
     .metric-summary-title {
@@ -343,20 +327,6 @@ st.markdown(
     .tag-danger {
         background: #FEE2E2;
         color: #B91C1C;
-    }
-
-    /* Sidebar Styling */
-    section[data-testid="stSidebar"] {
-        background-color: rgba(241, 245, 249, 0.92) !important;
-        backdrop-filter: blur(12px) !important;
-        border-right: 1.5px solid #CBD5E1 !important;
-    }
-
-    section[data-testid="stSidebar"] .stMarkdown h1,
-    section[data-testid="stSidebar"] .stMarkdown h2,
-    section[data-testid="stSidebar"] .stMarkdown h3 {
-        color: #0F172A !important;
-        font-weight: 800 !important;
     }
 
     /* Expander Details */
@@ -444,6 +414,57 @@ def load_or_train_model():
     return model, scaler
 
 
+# Load ML Pipeline
+try:
+    model, scaler = load_or_train_model()
+except Exception as e:
+    st.error(f"Error loading model pipeline: {e}")
+    st.stop()
+
+# ---------------------------------------------------------
+# Top Header Card (Replaces the Sidebar)
+# ---------------------------------------------------------
+with st.container():
+    st.markdown(
+        """
+        <div class="custom-card" style="margin-bottom: 1.25rem;">
+            <div class="hero-badge">🌿 AI Health Diagnostic Assessment</div>
+            <h1 class="hero-title">Diabetes <span>Prediction System</span></h1>
+            <p class="hero-subtitle">
+                An intelligent clinical prediction tool powered by <strong>Logistic Regression</strong> 
+                and <strong>StandardScaler</strong> preprocessing to assess diabetes likelihood from patient health metrics.
+            </p>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+
+    # Top Navigation Bar: About info & Sample Profile Selector
+    with st.expander("ℹ️ About the Diagnostic System & Clinical Notice", expanded=False):
+        info_col1, info_col2 = st.columns([1.2, 0.8])
+        with info_col1:
+            st.markdown(
+                """
+                **How this system works:**
+                - Evaluates 8 key physiological and glycemic measurements.
+                - Features are normalized with a pre-trained `StandardScaler`.
+                - A regularized `LogisticRegression` classifier determines likelihood and confidence scores.
+                """
+            )
+        with info_col2:
+            st.caption(
+                "⚠️ **Clinical Notice:** This web application is intended for educational, informational, "
+                "and research purposes. It is not an alternative to licensed clinical diagnosis or medical consultation."
+            )
+
+    # Quick Test Profile Selection (Top Horizontal Selector)
+    st.markdown('<div class="section-header">⚡ Patient Profile Selection</div>', unsafe_allow_html=True)
+    preset = st.radio(
+        "Choose a sample profile to auto-fill metrics, or select Custom Input to enter your own values:",
+        ("Custom Input", "Healthy / Low Risk Sample", "At-Risk / Elevated Sample"),
+        horizontal=True,
+    )
+
 # ---------------------------------------------------------
 # Preset Values Configuration
 # ---------------------------------------------------------
@@ -480,26 +501,6 @@ else:
         "dpf": 0.450,
         "age": 33,
     }
-
-# ---------------------------------------------------------
-# Hero Header
-# ---------------------------------------------------------
-st.markdown('<div class="hero-badge">AI Health Assessment</div>', unsafe_allow_html=True)
-st.markdown(
-    '<h1 class="hero-title">Diabetes <span>Prediction System</span></h1>',
-    unsafe_allow_html=True,
-)
-st.markdown(
-    '<p class="hero-subtitle">Input patient physiological indicators and diagnostic readings to calculate standardized clinical diabetes risk in real time.</p>',
-    unsafe_allow_html=True,
-)
-
-# Load ML Pipeline
-try:
-    model, scaler = load_or_train_model()
-except Exception as e:
-    st.error(f"Error loading model pipeline: {e}")
-    st.stop()
 
 # ---------------------------------------------------------
 # Input Form
