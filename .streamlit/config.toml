@@ -1,0 +1,11 @@
+[theme]
+primaryColor = "#234a23ff"             # Vibrant emerald/forest green
+backgroundColor = "#F8FAFC"          # Whitish / clean medical background (slate-50)
+secondaryBackgroundColor = "#E2E8F0" # Slaty tint for sidebar and widget panels (slate-200)
+textColor = "#0F172A"                # Deep slate dark for high readability and contrast (slate-900)
+font = "sans serif"
+
+[server]
+headless = true
+enableCORS = false
+enableXsrfProtection = true

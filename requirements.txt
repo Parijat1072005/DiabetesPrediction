@@ -1,33 +1,27 @@
 # -------------------------------------------------------------------------
+# Streamlit & Web Hosting
+# -------------------------------------------------------------------------
+streamlit>=1.30.0
+
+# -------------------------------------------------------------------------
 # Core Data Manipulation & Mathematics
 # -------------------------------------------------------------------------
-# Used for dataframes (pd.read_csv, df.iloc, etc.)
-pandas==2.2.0
-
-# Used for numerical operations (np.mean, np.inf, np.nan)
-numpy==1.26.3
+pandas>=2.0.0
+numpy>=1.24.0
 
 # -------------------------------------------------------------------------
 # Machine Learning (Models & Preprocessing)
 # -------------------------------------------------------------------------
-# Contains LogisticRegression, KNeighborsClassifier, DecisionTreeClassifier,
-# MLPClassifier, StandardScaler, train_test_split, accuracy_score
-scikit-learn==1.4.0
-
-# Required dependency for scikit-learn
-scipy==1.11.4
+scikit-learn>=1.3.0
+scipy>=1.11.0
 
 # -------------------------------------------------------------------------
 # Data Visualization
 # -------------------------------------------------------------------------
-# Used for heatmaps, violinplots, and kdeplots
-seaborn==0.13.1
-
-# Underlying plotting library used by Seaborn and plt.figure()
-matplotlib==3.8.2
+matplotlib>=3.8.0
+seaborn>=0.13.0
 
 # -------------------------------------------------------------------------
-# VS Code & Jupyter Integration
+# Jupyter / Notebook Support
 # -------------------------------------------------------------------------
-# Required to run .ipynb files inside VS Code or convert them to Python scripts
-ipykernel==6.29.0
+ipykernel>=6.29.0

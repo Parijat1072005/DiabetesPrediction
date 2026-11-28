@@ -100,6 +100,10 @@ saved_models/
 plots/
 figures/
 
+# Allow tracking of UI background asset
+!background.png
+!diabetes_app/background.png
+
 # -------------------------------------------------------------------------
 # 7. Environment Variables & Logs
 # -------------------------------------------------------------------------
@@ -120,10 +124,9 @@ instance/
 htmlcov/
 
 # Specific logic for the model folder
-# We generally IGNORE .pkl files (already done in section 5), 
-# but if you want to FORCE tracking of the specific model files 
-# for deployment, un-comment the lines below:
-# !diabetes_app/model/*.pkl
+# Allow tracking of pre-trained model and scaler files for deployment:
+!model/*.pkl
+!diabetes_app/model/*.pkl
 
 # Mac OS junk files (if any team member uses Mac)
 .DS_Store
