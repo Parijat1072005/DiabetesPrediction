@@ -100,7 +100,7 @@ with st.sidebar:
     )
     st.divider()
 
-    st.subheader("🎨 Background Controls")
+    
     bg_opacity = 0.99
 
     st.divider()
