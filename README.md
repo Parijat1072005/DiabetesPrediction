@@ -1,4 +1,5 @@
 # Diabetes Prediction System 🩺
+**Live App:** [https://diabetesprediction-using-ai.streamlit.app/](https://diabetesprediction-using-ai.streamlit.app/)
 
 An interactive Machine Learning web application that predicts diabetes risk from patient health metrics, powered by **Streamlit** and **Scikit-Learn**.
 
