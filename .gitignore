@@ -102,7 +102,6 @@ figures/
 
 # Allow tracking of UI background asset
 !background.png
-!diabetes_app/background.png
 
 # -------------------------------------------------------------------------
 # 7. Environment Variables & Logs
@@ -126,7 +125,8 @@ htmlcov/
 # Specific logic for the model folder
 # Allow tracking of pre-trained model and scaler files for deployment:
 !model/*.pkl
-!diabetes_app/model/*.pkl
 
-# Mac OS junk files (if any team member uses Mac)
-.DS_Store
+# Web Development (Streamlit-specific)
+# -------------------------------------------------------------------------
+# Streamlit cache (never commit)
+.streamlit/secrets.toml

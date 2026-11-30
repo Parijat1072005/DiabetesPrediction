@@ -31,9 +31,6 @@ def set_bg_from_local(image_file="background.png", image_opacity=0.99):
     candidates = [
         image_file,
         os.path.join(base_dir, image_file),
-        os.path.join(base_dir, "diabetes_app", image_file),
-        os.path.join(base_dir, "..", image_file),
-        os.path.join(base_dir, "..", "diabetes_app", image_file),
     ]
 
     img_path = None
@@ -363,9 +360,6 @@ def load_or_train_model():
     base_dir = os.path.dirname(os.path.abspath(__file__))
     candidate_dirs = [
         os.path.join(base_dir, "model"),
-        os.path.join(base_dir, "diabetes_app", "model"),
-        os.path.join(base_dir, "..", "model"),
-        os.path.join(base_dir, "..", "diabetes_app", "model"),
     ]
 
     for c_dir in candidate_dirs:
@@ -381,8 +375,6 @@ def load_or_train_model():
     csv_candidates = [
         os.path.join(base_dir, "diebeties.csv"),
         os.path.join(base_dir, "diabetes.csv"),
-        os.path.join(base_dir, "..", "diebeties.csv"),
-        os.path.join(base_dir, "..", "diabetes.csv"),
     ]
     df = None
     for p in csv_candidates:
